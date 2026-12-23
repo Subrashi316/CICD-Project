@@ -6,13 +6,11 @@ pipeline {
 		APP = 'react-expense-tracker'
 	}
 
-	stages {
-		stage('Checkout'){
-			steps {
-				checkout scm
-			}
-		}
+    	triggers {
+        	githubPush()
+    	}
 
+	stages {
 		stage('Build Image') {
             		steps {
                 		sh '''
@@ -21,6 +19,16 @@ pipeline {
                       		-n "$PROJECT" \
                       		--follow \
                       		--wait
+                		'''
+            		}
+        	}
+		stage('Verify Deployment') {
+            		steps {
+                		sh '''
+                    		oc rollout status \
+                      		deployment/"$APP" \
+                      		-n "$PROJECT" \
+                      		--timeout=300s
                 		'''
             		}
         	}
