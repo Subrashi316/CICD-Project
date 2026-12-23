@@ -1,5 +1,5 @@
 # Stage 1: Build React application
-FROM nginxinc/nginx-unprivileged:stable-alpine
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: Production image
-FROM 1.30.9-alpine-slim
+FROM nginxinc/nginx-unprivileged:stable-alpine
 
 COPY --from=build /app/build/ /usr/share/nginx/html/
 
