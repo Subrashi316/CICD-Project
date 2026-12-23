@@ -21,6 +21,7 @@ pipeline {
 		stage('Build Image') {
             		steps {
                 		sh '''
+				oc project "$PROJECT"
                     		oc start-build "$APP" \
                       		-n "$PROJECT" \
                       		--follow \
