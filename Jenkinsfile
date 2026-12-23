@@ -1,11 +1,6 @@
 pipeline {
 	agent any
 
-	options {
-		timestamps()
-		disabelConcurrentBuilds()
-	}
-	
 	environment {
 		PROJECT = 'ilxrok-cicd-pipeline'
 		APP = 'react-expense-tracker'
