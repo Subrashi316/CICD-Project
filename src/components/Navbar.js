@@ -7,7 +7,7 @@ function Navbar() {
   };
   return (
     <nav className="nav">
-      <h1 className="nav-heading">React Expense Tracker</h1>
+      <h1 className="nav-heading">Expense Tracker</h1>
       <ul>
         <li>
           <NavLink className={isActive} to="/">
