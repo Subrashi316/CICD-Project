@@ -4,3 +4,4 @@ The app stores the data in the browser using the indexedDB storage.
 The user can see the stats of the expense in charts in the statistics section
 Dark mode is also available 
 testing
+testing
