@@ -1,24 +1,33 @@
 pipeline {
+	agent any
 
-	agent {	
-		node {
-			label 'nodejs'
-		}
+	options {
+		timestamps()
+		disabelConcurrentBuilds()
 	}
+	
+	environment {
+		PROJECT = 'ilxrok-cicd-pipeline'
+		APP = 'react-expense-tracker'
+	}
+
 	stages {
-		stage('Install dependencies') {
+		stage('Checkout'){
 			steps {
-				sh "npm install "
+				checkout scm
 			}
 		}
-		stage('build'){
-			steps {
-				sh "npm run build"
-			}
-		}
-		stage('Creating container') {
-			
-		}
+
+		stage('Build Image') {
+            		steps {
+                		sh '''
+                    		oc start-build "$APP" \
+                      		-n "$PROJECT" \
+                      		--follow \
+                      		--wait
+                		'''
+            		}
+        	}
 
 	}
 
